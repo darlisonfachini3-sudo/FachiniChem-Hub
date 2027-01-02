@@ -324,9 +324,11 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Estatística para laboratório',
+    tambem: 'média desvio padrão Student t F Q Dixon Grubbs ANOVA Tukey Welch variância intervalo de confiança outlier',
     area: 'quimica-fundamental',
     resumo: 'Testes t, F e Q, ANOVA e intervalos',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">t, F, Q</text></svg>`
+    endereco: '../Quimica fundamental/Estatistica-Laboratorio/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M34 126C90 126 96 30 128 30S170 126 222 126"/><path stroke="#FF9B71" d="M98 126C154 126 160 30 192 30S234 126 290 126"/><path stroke="#A3A09B" stroke-dasharray="5 7" d="M128 30V128M192 30V128"/></svg>`
   },
   {
     nome: 'Termoquímica de reações',
@@ -418,9 +420,11 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Condutividade de soluções',
+    tambem: 'condutivímetro condutância resistência célula constante da célula Kohlrausch Ostwald Onsager Λ ácido fraco grau de dissociação íons',
     area: 'metodos-eletroanaliticos',
     resumo: 'Kohlrausch e Ka de ácido fraco',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Λ = Λ° − K√c</text></svg>`
+    endereco: '../Fisico-quimica/Condutividade-Solucoes/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M60 15V130H285"/><path stroke="#F1F0EE" d="M62 30L272 104"/><g fill="#FF9B71" stroke="none"><circle cx="62" cy="30" r="8"/><circle cx="100" cy="43" r="7"/><circle cx="145" cy="60" r="7"/><circle cx="195" cy="76" r="7"/><circle cx="255" cy="92" r="7"/></g></svg>`
   },
   {
     nome: 'Gases ideais e reais',

@@ -1,0 +1,82 @@
+/* Visual do FachiniChem Hub, igual em todas as ferramentas.
+   O original fica no repositório do Hub, em ferramentas/visual. Mude lá e copie a pasta para cada ferramenta. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url(ibm-plex-sans-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url(ibm-plex-sans-greek-wght-normal.woff2) format("woff2"); unicode-range: U+370-3FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url(ibm-plex-sans-extra-wght-normal.woff2) format("woff2"); unicode-range: U+2070, U+2074-2079, U+2080-2089, U+2190-2193, U+2212; }
+
+:root {
+  color-scheme: dark;
+  --fundo: #0a0a09;
+  --painel: #141312;
+  --campo: #1d1c1b;
+  --realce: #2e2b29;
+  --borda: #373533;
+  --borda-campo: #76716b;
+  --texto: #f1f0ee;
+  --texto-suave: #c9c5c0;
+  --destaque: #ff9b71;
+  --sobre-destaque: #141312;
+  --erro: #ff8f9c;
+  --letra: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --canto: 10px;
+  --canto-campo: 6px;
+}
+
+body { background: var(--fundo); color: var(--texto); font-family: var(--letra); }
+
+/* Barra de volta, no topo da página. */
+.volta { border-bottom: 1px solid var(--borda); }
+.volta a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1200px;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.volta svg { width: 18px; height: 18px; fill: none; stroke: var(--texto-suave); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+.volta span { color: var(--destaque); }
+.volta a:hover svg { transform: translateX(-3px); stroke: var(--destaque); }
+.volta a:focus-visible { outline: 2px solid var(--destaque); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .volta svg { transition: none; } }
+/* Ferramenta que fica dentro de um quadro: volta para ele, e o logo leva à página inicial. */
+.com-quadro { display: flex; justify-content: space-between; padding: 0 max(0px, (100% - 1200px) / 2); }
+.com-quadro { align-items: center; min-height: 64px; }
+.com-quadro a { margin: 0; white-space: nowrap; }
+/* A mesma moldura do botão Voltar da árvore. */
+.com-quadro a:first-child { min-height: 44px; margin-left: 20px; padding: 0 16px 0 13px; border: 1px solid var(--borda); border-radius: var(--canto-campo); font-size: 1rem; font-weight: 500; }
+.com-quadro a:first-child:hover { border-color: var(--destaque); }
+@media (max-width: 460px) { .com-quadro .casa { display: none; } }
+
+/* A cena da janela do Hub, ao lado do título (js/topo.js, no Hub). Sem ela, a figura parada, apagada. */
+.topo { position: relative; padding-top: 28px; }
+.topo h1 { margin: 0 0 6px; color: var(--texto); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.figura-topo { position: absolute; top: 14px; right: 20px; width: 170px; opacity: .5; pointer-events: none; }
+.figura-topo svg { display: block; width: 100%; height: auto; }
+.figura-topo.viva { top: 8px; width: 118px; opacity: 1; pointer-events: auto; }
+.figura-topo.viva svg { display: none; }
+.figura-topo canvas { display: block; width: 100%; height: 97px; }
+.topo:has(.viva) h1 { padding-right: 140px; }
+@media (max-width: 799px) { .figura-topo { display: none; } }
+@media (max-width: 999px) { .figura-topo.viva { display: none; } .topo:has(.viva) h1 { padding-right: 0; } }
+
+h2, h3, legend { color: var(--texto); font-weight: 600; letter-spacing: -0.01em; }
+
+/* Botão "Abrir com" (js/abrir-com.js, no Hub), ao lado do título de um painel. */
+.titulo-com-botao { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.abrir-com { position: relative; flex: none; margin: -6px 0 8px; }
+.abrir-com[hidden] { display: none; }
+.abrir-com summary { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--campo); color: var(--destaque); font-weight: 600; white-space: nowrap; list-style: none; cursor: pointer; }
+.abrir-com summary::-webkit-details-marker { display: none; }
+.abrir-com summary:hover, .abrir-com a:hover { background: var(--realce); }
+.abrir-com summary:focus-visible, .abrir-com a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.abrir-com svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.abrir-com ul { position: absolute; z-index: 10; top: calc(100% + 6px); right: 0; width: min(320px, 78vw); margin: 0; padding: 6px; border: 1px solid var(--borda-campo); border-radius: var(--canto); background: var(--painel); box-shadow: 0 12px 32px rgb(0 0 0 / .5); list-style: none; }
+.abrir-com a { display: block; padding: 10px 12px; border-radius: var(--canto-campo); color: var(--texto); text-decoration: none; }
+.abrir-com small { display: block; color: var(--texto-suave); font-size: .875rem; }

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condutividade de soluções · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#metodos-eletroanaliticos" title="Voltar para Métodos eletroanalíticos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Métodos eletroanalíticos</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M60 15V130H285"/><path stroke="#F1F0EE" d="M62 30L272 104"/><g fill="#FF9B71" stroke="none"><circle cx="62" cy="30" r="8"/><circle cx="100" cy="43" r="7"/><circle cx="145" cy="60" r="7"/><circle cx="195" cy="76" r="7"/><circle cx="255" cy="92" r="7"/></g></svg></div>
+<h1>Condutividade de soluções</h1>
+<p>Quanto esta solução conduz, e o que isso diz sobre os íons dela?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-med" aria-controls="aba-med" aria-selected="true">Medida e célula</button>
+<button type="button" role="tab" id="t-koh" aria-controls="aba-koh" aria-selected="false" tabindex="-1">Lei de Kohlrausch</button>
+<button type="button" role="tab" id="t-ion" aria-controls="aba-ion" aria-selected="false" tabindex="-1">Λ° pelos íons</button>
+<button type="button" role="tab" id="t-ka" aria-controls="aba-ka" aria-selected="false" tabindex="-1">Ka de ácido fraco</button>
+</div>
+
+<div class="aba" id="aba-med" role="tabpanel" aria-labelledby="t-med">
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Solução</h2>
+<label>O que foi medido <select id="m-un"><option value="µS/cm">condutividade (µS/cm)</option><option value="mS/cm" selected>condutividade (mS/cm)</option><option value="S/cm">condutividade (S/cm)</option><option value="S/m">condutividade (S/m)</option><option value="mS/m">condutividade (mS/m)</option><option value="ohm">resistência (Ω)</option><option value="mS">condutância (mS)</option><option value="µS">condutância (µS)</option></select></label>
+<div class="campos">
+<label>Leitura <input id="m-v" class="numero" value="1,412"></label>
+<label>Concentração <input id="m-c" class="numero" value="0,0100"></label>
+<label>Unidade <select id="m-cu"><option value="1">mol/L</option><option value="1e-3">mmol/L</option></select></label>
+<label>Condutividade da água (µS/cm) <input id="m-agua" class="numero" value="0"></label>
+</div>
+<fieldset id="q-celula" hidden><legend><h3 style="margin:0">Constante da célula</h3></legend>
+<label>Como foi obtida <select id="m-modo"><option value="sei">já sei o valor</option><option value="kcl">calibrada com um padrão</option></select></label>
+<div class="campos">
+<label id="c-cel">Constante (cm⁻¹) <input id="m-cel" class="numero" value="1,00"></label>
+<label id="c-pad" hidden>Padrão, a 25 °C <select id="m-pad"></select></label>
+<label id="c-padk" hidden>κ do padrão (µS/cm) <input id="m-padk" class="numero" value="1413"></label>
+<label id="c-padl" hidden><span id="r-padl">Leitura no padrão</span> <input id="m-padl" class="numero" value="710"></label>
+</div>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-med"><h2 id="h-med">Resultado</h2><div id="res-med" role="status"></div></section>
+</div>
+<section class="painel" id="q-pmed"><h2>Passo a passo</h2><ol class="passos" id="passos-med"></ol></section>
+</div>
+
+<div class="aba" id="aba-koh" role="tabpanel" aria-labelledby="t-koh" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Medidas</h2>
+<label>Exemplo pronto <select id="k-ex"></select></label>
+<label style="margin-top:12px">Concentração e leitura, uma linha por solução <textarea id="k-pontos" rows="9" spellcheck="false"></textarea></label>
+<p class="limite">Pode colar do Excel.</p>
+<div class="campos">
+<label>Concentração em <select id="k-cu"><option value="1">mol/L</option><option value="1e-3">mmol/L</option></select></label>
+<label>Leitura em <select id="k-un"></select></label>
+<label id="k-ccel" hidden>Constante da célula (cm⁻¹) <input id="k-cel" class="numero" value="1,00"></label>
+<label id="k-cagua" hidden>Condutividade da água (µS/cm) <input id="k-agua" class="numero" value="0"></label>
+<label>Usar na reta até (mol/L) <input id="k-max" class="numero" value="0,01"></label>
+</div>
+<label class="opcao"><input type="checkbox" id="k-ons" checked> Eletrólito 1:1: comparar com a teoria (Onsager)</label>
+</form>
+<section class="painel" aria-labelledby="h-koh"><h2 id="h-koh">Resultado</h2><div id="res-koh" role="status"></div></section>
+</div>
+<div class="aba" id="resto-koh">
+<section class="painel"><h2>Condutividade molar contra √c</h2><div class="grafico"><svg id="g-koh" role="img" aria-label="Condutividade molar contra a raiz da concentração, com a reta de Kohlrausch"></svg></div><div id="leg-koh"></div><p class="limite">Os pontos vazados ficaram fora da reta.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-koh">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-koh">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-koh"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-ion" role="tabpanel" aria-labelledby="t-ion" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Eletrólito</h2>
+<div class="campos">
+<label>Cátion <select id="i-c"></select></label>
+<label>Ânion <select id="i-a"></select></label>
+<label>Concentração (mol/L) <input id="i-conc" class="numero" value="0,001"></label>
+</div>
+<fieldset><legend><h3 style="margin:0">Ácido fraco por três sais</h3></legend>
+<p class="limite">Um ácido fraco nunca se dissocia por inteiro, então Λ° dele não sai de uma reta. Ele sai da soma de três eletrólitos fortes.</p>
+<div class="campos">
+<label>Λ° do HCl <input id="i-h" class="numero" value="425,95"></label>
+<label>Λ° do sal de sódio do ácido <input id="i-s" class="numero" value="91,0"></label>
+<label>Λ° do NaCl <input id="i-n" class="numero" value="126,39"></label>
+</div>
+<div class="botoes"><button type="button" class="pequeno" id="i-leva">Usar na aba Ka</button></div>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-ion"><h2 id="h-ion">Resultado</h2><div id="res-ion" role="status"></div></section>
+</div>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-ion"></ol></section>
+<section class="painel"><details><summary><b>Tabela de λ° a 25 °C</b></summary><div id="tab-ion"></div></details></section>
+</div>
+
+<div class="aba" id="aba-ka" role="tabpanel" aria-labelledby="t-ka" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Medidas do ácido</h2>
+<label>Exemplo pronto <select id="a-ex"></select></label>
+<label style="margin-top:12px">Concentração e leitura, uma linha por solução <textarea id="a-pontos" rows="9" spellcheck="false"></textarea></label>
+<p class="limite">Uma linha só também serve.</p>
+<div class="campos">
+<label>Concentração em <select id="a-cu"><option value="1">mol/L</option><option value="1e-3">mmol/L</option></select></label>
+<label>Leitura em <select id="a-un"></select></label>
+<label id="a-ccel" hidden>Constante da célula (cm⁻¹) <input id="a-cel" class="numero" value="1,00"></label>
+<label id="a-cagua" hidden>Condutividade da água (µS/cm) <input id="a-agua" class="numero" value="0"></label>
+<label>Ácido <select id="a-acido"></select></label>
+<label>Λ° do ácido (S cm² mol⁻¹) <input id="a-L0" class="numero" value="390,7"></label>
+</div>
+<label class="opcao"><input type="checkbox" id="a-cor" checked> Corrigir pelas forças entre os íons</label>
+</form>
+<section class="painel" aria-labelledby="h-ka"><h2 id="h-ka">Resultado</h2><div id="res-ka" role="status"></div></section>
+</div>
+<div class="aba" id="resto-ka">
+<section class="painel"><h2>Ponto a ponto</h2><div id="tab-ka"></div>
+<div class="grafico"><svg id="g-alfa" role="img" aria-label="Grau de dissociação contra a concentração"></svg></div><p class="limite">Diluir aumenta a fração dissociada. A linha é a prevista pelo Ka encontrado.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-ka">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-ka">Baixar gráfico (SVG)</button></div></section>
+<section class="painel" id="q-ost"><h2>Lei de diluição de Ostwald</h2><div class="grafico"><svg id="g-ost" role="img" aria-label="Um sobre a condutividade molar contra a concentração vezes a condutividade molar"></svg></div><p class="limite" id="txt-ost"></p></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-ka"></ol></section>
+</div>
+</div>
+
+<section class="painel"><details><summary><b>Como a conta é feita, fontes e limites</b></summary>
+<p>Tudo vale para água a 25 °C. A condutividade sobe cerca de 2% por grau, então meça com a temperatura controlada.</p>
+<p>A lei de Kohlrausch, Λ = Λ° − K√c, só vale para eletrólito forte em solução diluída, em geral até 0,01 mol/L. A inclinação teórica é a de Debye-Hückel-Onsager para eletrólito 1:1: 60,65 + 0,2300 Λ°.</p>
+<p>Sem correção, o grau de dissociação é α = Λ/Λ° e Ka usa concentrações. Com correção, Λ° dá lugar à condutividade dos íons na concentração em que eles estão, e Ka usa atividades, com a equação de Debye-Hückel. O ácido é suposto monoprótico.</p>
+<p>λ° dos íons: <a href="https://en.wikipedia.org/wiki/Conductivity_(electrolytic)" target="_blank" rel="noopener">tabela de Adamson, 1973</a>, e valores correntes de manuais, conferidos com os coeficientes de difusão do <a href="https://www.usgs.gov/software/phreeqc-version-3" target="_blank" rel="noopener">PHREEQC</a> (USGS), até 4% de diferença. Sais dos exemplos: <a href="https://diverdi.colostate.edu/all_courses/CRC%20reference%20data/equivalent%20conductivity%20of%20electrolytes.pdf" target="_blank" rel="noopener">P. Vanýsek, CRC Handbook</a>. Ácido acético: <a href="https://research.library.mun.ca/7079/" target="_blank" rel="noopener">D. J. Barnes, Memorial University</a>. Padrões de KCl: <a href="https://www.nist.gov/document-10357" target="_blank" rel="noopener">NIST SP 260-142</a>.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/leitura.js"></script>
+<script src="js/estatistica.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Condutividade de soluções"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

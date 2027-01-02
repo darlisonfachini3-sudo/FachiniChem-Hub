@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estatística para laboratório · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#quimica-fundamental" title="Voltar para Química fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Química fundamental</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M34 126C90 126 96 30 128 30S170 126 222 126"/><path stroke="#FF9B71" d="M98 126C154 126 160 30 192 30S234 126 290 126"/><path stroke="#A3A09B" stroke-dasharray="5 7" d="M128 30V128M192 30V128"/></svg></div>
+<h1>Estatística para laboratório</h1>
+<p>A diferença é real ou é só o erro das medidas?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-int" aria-controls="aba-int" aria-selected="true">Média e intervalo</button>
+<button type="button" role="tab" id="t-t" aria-controls="aba-t" aria-selected="false" tabindex="-1">Comparar duas médias (t)</button>
+<button type="button" role="tab" id="t-f" aria-controls="aba-f" aria-selected="false" tabindex="-1">Comparar precisões (F)</button>
+<button type="button" role="tab" id="t-q" aria-controls="aba-q" aria-selected="false" tabindex="-1">Valor suspeito (Q)</button>
+<button type="button" role="tab" id="t-a" aria-controls="aba-a" aria-selected="false" tabindex="-1">Vários grupos (ANOVA)</button>
+</div>
+
+<div class="aba" id="aba-int" role="tabpanel" aria-labelledby="t-int">
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Medidas</h2>
+<label>O que você tem <select id="n-modo"><option value="lista">as medidas</option><option value="resumo">só média, s e n</option></select></label>
+<label data-lista style="margin-top:12px">Medidas <textarea id="n-lista" rows="4" spellcheck="false">98,71 98,59 98,62 98,44 98,58</textarea></label>
+<div class="campos" data-resumo hidden>
+<label>Média <input id="n-media" class="numero" value="98,59"></label>
+<label>Desvio padrão <input id="n-s" class="numero" value="0,097"></label>
+<label>Número de medidas <input id="n-n" class="numero" value="5"></label>
+</div>
+<div class="campos">
+<label>Confiança <select id="n-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+<label>Unidade, opcional <input id="n-un" value="%" maxlength="16" spellcheck="false"></label>
+</div>
+<fieldset><legend><h3 style="margin:0">Comparar com um valor de referência</h3></legend>
+<div class="campos">
+<label>Valor de referência, opcional <input id="n-ref" class="numero" value="98,76"></label>
+<label>Pergunta <select id="n-lado"><option value="dois">a média é diferente?</option><option value="maior">a média é maior?</option><option value="menor">a média é menor?</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend><h3 style="margin:0">Quantas medidas fazer</h3></legend>
+<label>Quero um intervalo de ± <input id="n-alvo" class="numero" value="0,05"></label>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-int"><h2 id="h-int">Resultado</h2><div id="res-int" role="status"></div></section>
+</div>
+<div class="aba" id="resto-int">
+<section class="painel" id="q-gint"><h2>As medidas</h2><div class="grafico"><svg id="g-int" role="img" aria-label="Cada medida, com a média e o intervalo de confiança"></svg></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-int"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-t" role="tabpanel" aria-labelledby="t-t" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Duas séries</h2>
+<label>Exemplo pronto <select id="t-ex"></select></label>
+<label style="margin-top:12px">As medidas são <select id="t-tipo"><option value="f">de duas séries separadas</option><option value="par">aos pares: a mesma amostra medida dos dois jeitos</option></select></label>
+<label id="c-tmodo" style="margin-top:12px">O que você tem <select id="t-modo"><option value="lista">as medidas</option><option value="resumo">só média, s e n</option></select></label>
+<div class="campos" data-lista>
+<label>Série A <textarea id="t-a1" rows="7" spellcheck="false"></textarea></label>
+<label>Série B <textarea id="t-b1" rows="7" spellcheck="false"></textarea></label>
+</div>
+<div class="campos tres" data-resumo hidden>
+<label>Média A <input id="t-am" class="numero" value="3,117"></label><label>s de A <input id="t-as" class="numero" value="0,051"></label><label>n de A <input id="t-an" class="numero" value="7"></label>
+<label>Média B <input id="t-bm" class="numero" value="3,081"></label><label>s de B <input id="t-bs" class="numero" value="0,037"></label><label>n de B <input id="t-bn" class="numero" value="5"></label>
+</div>
+<div class="campos">
+<label>Pergunta <select id="t-lado"><option value="dois">são diferentes?</option><option value="maior">A é maior que B?</option><option value="menor">A é menor que B?</option></select></label>
+<label>Confiança <select id="t-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</div>
+<label id="c-var">Variâncias <select id="t-var"><option value="f">o teste F decide, como nos livros</option><option value="juntas">iguais: juntar as duas</option><option value="welch">podem ser diferentes (Welch)</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-t"><h2 id="h-t">Resultado</h2><div id="res-t" role="status"></div></section>
+</div>
+<div class="aba" id="resto-t">
+<section class="painel"><h2>As séries</h2><div class="grafico"><svg id="g-ts" role="img" aria-label="Medidas de cada série, com a média e o intervalo de confiança"></svg></div><p class="limite" id="txt-ts"></p></section>
+<section class="painel"><h2>Onde o t caiu</h2><div class="grafico"><svg id="g-t" role="img" aria-label="Distribuição t com a região de rejeição e o t calculado"></svg></div><p class="limite">A curva mostra os valores de t que o acaso daria se as médias fossem iguais. Na área pintada, a diferença é grande demais para ser só acaso.</p></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-t"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-f" role="tabpanel" aria-labelledby="t-f" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Duas séries</h2>
+<label>O que você tem <select id="f-modo"><option value="lista">as medidas</option><option value="resumo">só s e n</option></select></label>
+<div class="campos" data-lista>
+<label>Série A <textarea id="f-a1" rows="7" spellcheck="false">86,82
+87,04
+86,93
+87,01
+86,20
+87,00</textarea></label>
+<label>Série B <textarea id="f-b1" rows="7" spellcheck="false">81,01
+86,15
+81,73
+83,19
+80,27
+83,93</textarea></label>
+</div>
+<div class="campos" data-resumo hidden>
+<label>s de A <input id="f-as" class="numero" value="0,051"></label><label>n de A <input id="f-an" class="numero" value="7"></label>
+<label>s de B <input id="f-bs" class="numero" value="0,037"></label><label>n de B <input id="f-bn" class="numero" value="5"></label>
+</div>
+<label>Confiança <select id="f-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-f"><h2 id="h-f">Resultado</h2><div id="res-f" role="status"></div></section>
+</div>
+<div class="aba" id="resto-f">
+<section class="painel"><h2>Onde o F caiu</h2><div class="grafico"><svg id="g-f" role="img" aria-label="Distribuição F com a região de rejeição e o F calculado"></svg></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-f"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-q" role="tabpanel" aria-labelledby="t-q" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Medidas</h2>
+<label>De 3 a 30 medidas da mesma amostra <textarea id="q-lista" rows="6" spellcheck="false">3,067 3,049 3,039 2,514 3,048 3,079 3,094 3,109 3,102</textarea></label>
+<label style="margin-top:12px">Confiança <select id="q-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-q"><h2 id="h-q">Resultado</h2><div id="res-q" role="status"></div></section>
+</div>
+<div class="aba" id="resto-q">
+<section class="painel"><h2>As medidas</h2><div class="grafico"><svg id="g-q" role="img" aria-label="Cada medida, com a suspeita em destaque"></svg></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-q"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-a" role="tabpanel" aria-labelledby="t-a" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Grupos</h2>
+<label>Exemplo pronto <select id="a-ex"></select></label>
+<label style="margin-top:12px">Cada grupo está em <select id="a-sentido"><option value="linha">uma linha</option><option value="coluna">uma coluna</option></select></label>
+<label style="margin-top:12px">Medidas <textarea id="a-dados" rows="8" spellcheck="false"></textarea></label>
+<p class="limite">Pode colar do Excel, com ou sem os nomes. Os grupos podem ter tamanhos diferentes.</p>
+<label>Confiança <select id="a-conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-a"><h2 id="h-a">Resultado</h2><div id="res-a" role="status"></div></section>
+</div>
+<div class="aba" id="resto-a">
+<section class="painel"><h2>Os grupos</h2><div class="grafico"><svg id="g-a" role="img" aria-label="Medidas de cada grupo, com a média e o intervalo de confiança"></svg></div><p class="limite">A barra é a média de cada grupo com o intervalo de confiança dela.</p></section>
+<section class="painel"><h2>Quais grupos diferem</h2><div id="tab-pares"></div><p class="limite">Teste de Tukey: compara todos os pares de uma vez, sem aumentar o risco de ver uma diferença que não existe.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-a">Baixar resultados (CSV)</button><button type="button" class="pequeno" id="svg-a">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Tabela da ANOVA</h2><div id="tab-a"></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-a"></ol></section>
+</div>
+</div>
+
+<section class="painel"><details><summary><b>Como a conta é feita, fontes e limites</b></summary>
+<p>Todos os testes supõem medidas independentes, com erros que seguem a curva normal. Com poucas medidas, não dá para verificar isso.</p>
+<p>O valor p é a chance de o acaso sozinho dar uma diferença deste tamanho ou maior. Quando o teste não vê diferença, isso não prova que os valores são iguais: pode só faltar medida.</p>
+<p>Escolher o t pelo teste F é o costume dos livros de química analítica. Se não houver motivo para supor variâncias iguais, a opção de Welch é mais segura.</p>
+<p>No teste Q, a diferença é contada dos dois lados, porque o suspeito podia ser o maior ou o menor. Os valores críticos de Q, t, F e Tukey são calculados aqui, sem tabela. Os de Q diferem dos da tabela de Rorabacher (1991) em até 0,006.</p>
+<p>Fórmulas e a maior parte dos exemplos: <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/04:_Evaluating_Analytical_Data" target="_blank" rel="noopener">Harvey, Analytical Chemistry 2.1, seções 4.4, 4.6 e 14.3</a>. Conferência da ANOVA: <a href="https://itl.nist.gov/div898/strd/anova/SiRstv.html" target="_blank" rel="noopener">NIST StRD</a>.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/leitura.js"></script>
+<script src="js/estatistica.js"></script>
+<script src="js/distribuicoes.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Estatística para laboratório"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

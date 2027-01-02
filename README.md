@@ -14,6 +14,7 @@ Ferramentas de química fundamental, físico-química, física, RMN e cálculo q
 | [Complexos-EDTA](Quimica%20fundamental/Complexos-EDTA) | Complexos e titulação com EDTA |
 | [Cromatografia](Quimica%20fundamental/Cromatografia) | Cromatografia |
 | [Propagacao-Incertezas](Quimica%20fundamental/Propagacao-Incertezas) | Propagação de incertezas |
+| [Estatistica-Laboratorio](Quimica%20fundamental/Estatistica-Laboratorio) | Estatística para laboratório |
 | **Fisico-quimica** | |
 | [Termoquimica-Reacoes](Fisico-quimica/Termoquimica-Reacoes) | Termoquímica de reações |
 | [Lei-Hess](Fisico-quimica/Lei-Hess) | Lei de Hess |
@@ -23,6 +24,7 @@ Ferramentas de química fundamental, físico-química, física, RMN e cálculo q
 | [Energias-Ligacao](Fisico-quimica/Energias-Ligacao) | ΔH por energias de ligação |
 | [Diagrama-Pourbaix](Fisico-quimica/Diagrama-Pourbaix) | Diagrama de Pourbaix |
 | [Voltametria-Ciclica](Fisico-quimica/Voltametria-Ciclica) | Simulador de voltametria cíclica |
+| [Condutividade-Solucoes](Fisico-quimica/Condutividade-Solucoes) | Condutividade de soluções |
 | [Destilacao](Fisico-quimica/Destilacao) | Misturas líquido-vapor e destilação |
 | [Gases-Ideais-Reais](Fisico-quimica/Gases-Ideais-Reais) | Gases ideais e reais |
 | [Equilibrio-Quimico](Fisico-quimica/Equilibrio-Quimico) | Equilíbrio químico |
