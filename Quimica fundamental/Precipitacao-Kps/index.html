@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precipitação e Kps · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#analises-classicas" title="Voltar para Análises clássicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Análises clássicas</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#F1F0EE" d="M95 20V125Q95 138 108 138H212Q225 138 225 125V20"/><path stroke="#A3A09B" d="M95 52H225"/><g stroke="#FF9B71"><rect x="118" y="108" width="28" height="28"/><rect x="146" y="108" width="28" height="28"/><rect x="174" y="108" width="28" height="28"/><rect x="146" y="80" width="28" height="28"/></g></svg></div>
+<h1>Precipitação e Kps</h1>
+<p>Quanto dissolve, o que precipita e o que dá para separar?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-sol" aria-controls="aba-sol" aria-selected="true">Solubilidade</button>
+<button type="button" role="tab" id="t-mis" aria-controls="aba-mis" aria-selected="false" tabindex="-1">Vai precipitar?</button>
+<button type="button" role="tab" id="t-sel" aria-controls="aba-sel" aria-selected="false" tabindex="-1">Precipitação seletiva</button>
+</div>
+
+<div class="aba" id="aba-sol" role="tabpanel" aria-labelledby="t-sol">
+<div class="dupla">
+<form class="painel" id="lado-sol" novalidate autocomplete="off">
+<div id="solido">
+<h2>Sólido</h2>
+<label>Procurar na lista <input id="filtro" type="search" placeholder="prata, CaF2, sulfeto..." spellcheck="false"></label>
+<label style="margin-top:12px">Sólido <select id="sal"></select></label>
+<p class="limite" id="sobre-sal"></p>
+<div id="proprio" hidden>
+<div class="campos">
+<label>Constante <select id="forma-k"><option value="k">Kps</option><option value="p">pKps</option></select></label>
+<label>Valor <input id="kps" class="numero" value="1,8 × 10⁻¹⁰"></label>
+<label>Carga do cátion <select id="zm"><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+<label>Carga do ânion <select id="zx"><option value="1">1−</option><option value="2">2−</option><option value="3">3−</option><option value="4">4−</option></select></label>
+<label>Massa molar (g/mol), opcional <input id="massa" class="numero"></label>
+</div>
+</div>
+<fieldset><legend><h3 style="margin:0">Modelo</h3></legend>
+<label class="opcao"><input type="radio" name="modelo" value="simples" checked> Só o Kps, como no livro</label>
+<label class="opcao"><input type="radio" name="modelo" value="completa"> Com pH e complexos</label>
+<label id="campo-ph" hidden>pH, mantido por um tampão <input id="ph" class="numero" value="7"></label>
+<label class="opcao"><input type="checkbox" id="ativ"> Corrigir pela força iônica (Davies)</label>
+<label id="campo-inerte" hidden>Força iônica de outros sais (mol/L) <input id="inerte" class="numero" value="0"></label>
+</fieldset>
+</div>
+<fieldset><legend><h3 style="margin:0">Íon comum</h3></legend>
+<label>A água já contém <select id="comum"><option value="nada">nenhum dos dois íons</option><option value="X">o ânion</option><option value="M">o cátion</option></select></label>
+<label id="campo-comum" hidden style="margin-top:12px">Concentração (mol/L) <input id="c-comum" class="numero" value="0,1"></label>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-sol"><h2 id="h-sol">Solubilidade</h2><div id="res-sol" role="status"></div></section>
+</div>
+<section class="painel" id="q-comum"><h2>Efeito do íon comum</h2><div class="grafico"><svg id="g-comum" role="img" aria-label="Solubilidade contra a concentração do íon comum"></svg></div><div id="leg-comum"></div><p class="limite" id="txt-comum"></p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-comum">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-comum">Baixar gráfico (SVG)</button></div></section>
+<section class="painel" id="q-ph"><h2>Efeito do pH</h2><div class="grafico"><svg id="g-ph" role="img" aria-label="Solubilidade contra o pH"></svg></div><p class="limite" id="txt-ph"></p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-ph">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-ph">Baixar gráfico (SVG)</button></div></section>
+<section class="painel" id="q-especies" hidden><h2>O que há em solução</h2><div id="especies"></div></section>
+<section class="painel" id="q-passos"><h2>Passo a passo</h2><ol class="passos" id="passos-sol"></ol></section>
+</div>
+
+<div class="aba" id="aba-mis" role="tabpanel" aria-labelledby="t-mis" hidden>
+<div class="dupla">
+<form class="painel" id="lado-mis" novalidate autocomplete="off">
+<fieldset id="solucoes"><legend><h3 style="margin:0">Soluções misturadas</h3></legend>
+<div class="campos">
+<label><span id="r-c1"></span> <input id="c1" class="numero" value="0,002"></label>
+<label>Volume 1 (mL) <input id="v1" class="numero" value="50"></label>
+<label id="campo-c2"><span id="r-c2"></span> <input id="c2" class="numero" value="0,001"></label>
+<label>Volume 2 (mL) <input id="v2" class="numero" value="50"></label>
+</div>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-mis"><h2 id="h-mis">Depois de misturar</h2><div id="res-mis" role="status"></div></section>
+</div>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-mis"></ol></section>
+</div>
+
+<div class="aba" id="aba-sel" role="tabpanel" aria-labelledby="t-sel" hidden>
+<div class="dupla">
+<form class="painel" id="lado-sel" novalidate autocomplete="off">
+<h2>Amostra e precipitante</h2>
+<label>Exemplo pronto <select id="ex-sel"></select></label>
+<label style="margin-top:12px">Precipitante <select id="agente"></select></label>
+<h3>Íons da amostra</h3>
+<div id="ions"></div>
+<div class="botoes"><button type="button" class="pequeno" id="mais-ion">Acrescentar íon</button></div>
+<label style="margin-top:14px">Força iônica (mol/L), para a correção de Davies <input id="i-sel" class="numero" value="0"></label>
+</form>
+<section class="painel" aria-labelledby="h-sel"><h2 id="h-sel">Ordem de precipitação</h2><div id="res-sel" role="status"></div></section>
+</div>
+<section class="painel"><h2>O que resta em solução</h2><div class="grafico"><svg id="g-sel" role="img" aria-label="Concentração de cada íon contra a do precipitante"></svg></div><div id="leg-sel"></div><p class="limite">A faixa laranja vai do ponto em que o primeiro íon já saiu 99,9% até o ponto em que o segundo começa a precipitar.</p>
+<div class="botoes"><button type="button" class="pequeno" id="svg-sel">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-sel"></ol></section>
+</div>
+
+<section class="painel"><details><summary><b>Dados, fontes e limites</b></summary>
+<p>Constantes a 25 °C. A maior parte vem do banco minteq.v4 do PHREEQC (USGS). Oxalatos, tiocianatos e iodatos vêm de <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_(Harvey)/16%3A_Appendix/16.10%3A_Solubility_Products" target="_blank" rel="noopener">Harvey, Analytical Chemistry 2.1</a>.</p>
+<p>Nos sulfetos, o Kps usa pKa₂ = 17,3 para o H₂S. Livros que usam 13 a 14 mostram Kps maiores para o mesmo sólido. Com o modelo que inclui o pH, a solubilidade não muda com essa escolha.</p>
+<p>A conta supõe equilíbrio. Precipitados reais podem demorar, arrastar outros íons (coprecipitação) ou se formar primeiro em outra forma cristalina. O modelo completo não inclui a troca de CO₂ com o ar, reações redox nem ligantes que não estão no sólido.</p>
+<p>Os campos aceitam vírgula, ponto e LaTeX, como <code>1{,}8 \times 10^{-10}</code>.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Precipitação e Kps"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

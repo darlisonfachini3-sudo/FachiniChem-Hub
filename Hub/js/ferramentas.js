@@ -284,33 +284,43 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Precipitação e Kps',
+    tambem: 'solubilidade íon comum produto de solubilidade precipitado sulfeto hidróxido',
     area: 'analises-classicas',
     resumo: 'Solubilidade e precipitação seletiva',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Kps = [Ag⁺][Cl⁻]</text></svg>`
+    endereco: '../Quimica fundamental/Precipitacao-Kps/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#F1F0EE" d="M95 20V125Q95 138 108 138H212Q225 138 225 125V20"/><path stroke="#A3A09B" d="M95 52H225"/><g stroke="#FF9B71"><rect x="118" y="108" width="28" height="28"/><rect x="146" y="108" width="28" height="28"/><rect x="174" y="108" width="28" height="28"/><rect x="146" y="80" width="28" height="28"/></g></svg>`
   },
   {
     nome: 'Curva de calibração e Lambert-Beer',
+    tambem: 'absorbância regressão reta LOD LOQ adição de padrão espectrofotometria transmitância',
     area: 'analises-classicas',
     resumo: 'Concentração da amostra, com incerteza',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A = εbc</text></svg>`
+    endereco: '../Quimica fundamental/Curva-Calibracao/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M60 15V130H285"/><path stroke="#F1F0EE" d="M62 122L272 28"/><g fill="#FF9B71" stroke="none"><circle cx="92" cy="106" r="7"/><circle cx="135" cy="92" r="7"/><circle cx="178" cy="68" r="7"/><circle cx="221" cy="53" r="7"/><circle cx="264" cy="30" r="7"/></g></svg>`
   },
   {
     nome: 'Complexos e titulação com EDTA',
+    tambem: 'complexometria dureza da água cálcio magnésio constante condicional quelato',
     area: 'analises-classicas',
     resumo: 'Constante condicional e curva',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">M + Y ⇌ MY</text></svg>`
+    endereco: '../Quimica fundamental/Complexos-EDTA/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M50 15V130H290"/><path stroke="#FF9B71" stroke-width="5" d="M54 116C120 110 160 108 166 78C172 40 210 32 286 28"/><path stroke="#F1F0EE" stroke-dasharray="5 7" d="M167 20V130"/></svg>`
   },
   {
     nome: 'Cromatografia',
+    tambem: 'HPLC CG resolução pratos teóricos retenção Kováts van Deemter',
     area: 'analises-classicas',
     resumo: 'Resolução, pratos e van Deemter',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">H = A + B/u + Cu</text></svg>`
+    endereco: '../Quimica fundamental/Cromatografia/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M30 126C74 126 78 24 92 24S110 126 140 126"/><path stroke="#FF9B71" d="M126 126C160 126 166 46 182 46S204 126 236 126"/><path stroke="#F1F0EE" d="M206 126C244 126 250 80 264 80S284 126 300 126"/></svg>`
   },
   {
     nome: 'Propagação de incertezas',
+    tambem: 'erro incerteza GUM Monte Carlo desvio padrão vidraria',
     area: 'analises-classicas',
     resumo: 'O resultado com ± e a parte de cada medida',
-    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">x ± u</text></svg>`
+    endereco: '../Quimica fundamental/Propagacao-Incertezas/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M40 126C110 126 120 26 160 26S210 126 280 126"/><path stroke="#FF9B71" d="M118 136V80M202 136V80M118 108H202"/></svg>`
   },
   {
     nome: 'Estatística para laboratório',

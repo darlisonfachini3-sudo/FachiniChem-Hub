@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curva de calibração e Lambert-Beer · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#analises-classicas" title="Voltar para Análises clássicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Análises clássicas</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M60 15V130H285"/><path stroke="#F1F0EE" d="M62 122L272 28"/><g fill="#FF9B71" stroke="none"><circle cx="92" cy="106" r="7"/><circle cx="135" cy="92" r="7"/><circle cx="178" cy="68" r="7"/><circle cx="221" cy="53" r="7"/><circle cx="264" cy="30" r="7"/></g></svg></div>
+<h1>Curva de calibração e Lambert-Beer</h1>
+<p>Qual é a concentração da amostra, e com que incerteza?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-cur" aria-controls="aba-cur" aria-selected="true">Curva de calibração</button>
+<button type="button" role="tab" id="t-adi" aria-controls="aba-adi" aria-selected="false" tabindex="-1">Adição de padrão</button>
+<button type="button" role="tab" id="t-beer" aria-controls="aba-beer" aria-selected="false" tabindex="-1">Lambert-Beer</button>
+</div>
+
+<div class="aba" id="aba-cur" role="tabpanel" aria-labelledby="t-cur">
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Padrões</h2>
+<label>Exemplo pronto <select id="ex-cur"></select></label>
+<label style="margin-top:12px">Concentração e sinal, uma linha por padrão <textarea id="pontos" rows="8" spellcheck="false"></textarea></label>
+<p class="limite">Pode colar do Excel. Leituras repetidas do mesmo padrão vão nas colunas seguintes.</p>
+<div class="campos">
+<label>Unidade da concentração <input id="unidade" value="mg/L" maxlength="16" spellcheck="false"></label>
+<label>Confiança <select id="conf"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</div>
+<label>Peso de cada ponto <select id="peso"><option value="1">igual para todos</option><option value="1/x">1/x</option><option value="1/x2">1/x²</option><option value="replicas">1/s², com o s das leituras repetidas</option><option value="coluna">1/s², com o s na última coluna</option></select></label>
+<label class="opcao"><input type="checkbox" id="origem"> Forçar a reta pela origem</label>
+<fieldset><legend><h3 style="margin:0">Amostra</h3></legend>
+<label>Sinal da amostra, uma ou mais leituras <input id="amostra" spellcheck="false"></label>
+<label style="margin-top:12px">Fator de diluição <input id="diluicao" class="numero" value="1"></label>
+</fieldset>
+<fieldset><legend><h3 style="margin:0">Limites de detecção e quantificação</h3></legend>
+<label>Desvio padrão usado <select id="base-lod"><option value="sb">do coeficiente linear</option><option value="sy">da reta (s y/x)</option><option value="branco">de leituras do branco</option></select></label>
+<label id="campo-branco" hidden style="margin-top:12px">Leituras do branco <input id="brancos" spellcheck="false" placeholder="0,002 0,001 0,003..."></label>
+</fieldset>
+<fieldset><legend><h3 style="margin:0">Absortividade molar</h3></legend>
+<label class="opcao"><input type="checkbox" id="eh-abs"> O sinal é absorbância</label>
+<div class="campos" id="campos-abs" hidden>
+<label>Caminho óptico (cm) <input id="caminho" class="numero" value="1"></label>
+<label>Concentração em <select id="conv"><option value="1">mol/L</option><option value="1e-3">mmol/L</option><option value="1e-6">µmol/L</option><option value="g1e-3">mg/L</option><option value="g1e-6">µg/L</option></select></label>
+<label id="campo-mm" hidden>Massa molar (g/mol) <input id="mm" class="numero"></label>
+</div>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-cur"><h2 id="h-cur">Resultado</h2><div id="res-cur" role="status"></div></section>
+</div>
+<div class="aba" id="resto-cur">
+<section class="painel"><h2>Reta</h2><div class="grafico"><svg id="g-reta" role="img" aria-label="Reta de calibração com os padrões e a faixa de confiança"></svg></div><p class="limite">As linhas tracejadas são a faixa de confiança da reta.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-cur">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-cur">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Resíduos</h2><div class="grafico"><svg id="g-res" role="img" aria-label="Resíduo de cada ponto"></svg></div><p class="limite" id="txt-res"></p></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-cur"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-adi" role="tabpanel" aria-labelledby="t-adi" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Adições</h2>
+<label>Como foi feito <select id="modo"><option value="igual">um balão para cada adição, mesmo volume final</option><option value="seguidas">adições seguidas no mesmo recipiente</option></select></label>
+<div class="campos">
+<label>Concentração do padrão <input id="cp" class="numero" value="50"></label>
+<label>Unidade <input id="un-adi" value="mg/L" maxlength="16" spellcheck="false"></label>
+<label>Volume de amostra (mL) <input id="va" class="numero" value="10"></label>
+<label><span id="r-v">Volume final (mL)</span> <input id="v" class="numero" value="25"></label>
+</div>
+<label>Volume de padrão (mL) e sinal <textarea id="adicoes" rows="6" spellcheck="false"></textarea></label>
+<label style="margin-top:12px">Confiança <select id="conf-adi"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-adi"><h2 id="h-adi">Resultado</h2><div id="res-adi" role="status"></div></section>
+</div>
+<div class="aba" id="resto-adi">
+<section class="painel"><h2>Extrapolação até o sinal zero</h2><div class="grafico"><svg id="g-adi" role="img" aria-label="Reta da adição de padrão, prolongada até o sinal zero"></svg></div>
+<div class="botoes"><button type="button" class="pequeno" id="csv-adi">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-adi">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-adi"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-beer" role="tabpanel" aria-labelledby="t-beer" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>A = ε b c</h2>
+<label>Calcular <select id="falta"><option value="c">a concentração</option><option value="A">a absorbância</option><option value="e">a absortividade molar</option><option value="b">o caminho óptico</option></select></label>
+<div class="campos">
+<label id="c-A">Medida <select id="tipo-A"><option value="A">absorbância</option><option value="T">transmitância (%)</option></select></label>
+<label id="c-vA">Valor <input id="b-A" class="numero" value="0,45"></label>
+<label id="c-e">ε (L mol⁻¹ cm⁻¹) <input id="b-e" class="numero" value="11050"></label>
+<label id="c-b">Caminho óptico (cm) <input id="b-b" class="numero" value="1"></label>
+<label id="c-c">Concentração (mol/L) <input id="b-c" class="numero" value="4 × 10⁻⁵"></label>
+<label>Massa molar (g/mol), opcional <input id="b-mm" class="numero"></label>
+<label>Luz espúria (%) <input id="b-esp" class="numero" value="0"></label>
+</div>
+</form>
+<section class="painel" aria-labelledby="h-beer"><h2 id="h-beer">Resultado</h2><div id="res-beer" role="status"></div></section>
+</div>
+<section class="painel" id="q-beer"><h2>Absorbância contra concentração</h2><div class="grafico"><svg id="g-beer" role="img" aria-label="Absorbância contra a concentração, com e sem luz espúria"></svg></div><div id="leg-beer"></div><p class="limite">Luz espúria é a que chega ao detector sem passar pela amostra. Ela faz a curva entortar e dá o teto de absorbância que o aparelho consegue mostrar. Aqui ela só entra no gráfico.</p></section>
+<section class="painel" id="q-pbeer"><h2>Passo a passo</h2><ol class="passos" id="passos-beer"></ol></section>
+</div>
+
+<section class="painel"><details><summary><b>Como a conta é feita, fontes e limites</b></summary>
+<p>A reta sai por mínimos quadrados, supondo que o erro está no sinal e não na concentração dos padrões. Cada leitura conta como um ponto. Os pesos são ajustados para somar o número de pontos.</p>
+<p>As fórmulas da incerteza da reta, da amostra e da adição de padrão são as de <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/05%3A_Standardizing_Analytical_Methods/5.04%3A_Linear_Regression_and_Calibration_Curves" target="_blank" rel="noopener">Harvey, Analytical Chemistry 2.1, seção 5.4</a>. Os limites usam 3,3 s/a e 10 s/a, da guia <a href="https://www.ich.org/page/quality-guidelines" target="_blank" rel="noopener">ICH Q2</a>.</p>
+<p>Com peso 1/s², o desvio do sinal da amostra é interpolado entre os padrões vizinhos. O fator de diluição entra sem incerteza própria: para somá-la, use a ferramenta Propagação de incertezas.</p>
+<p>Um r² perto de 1 não prova que a resposta é linear. Olhe os resíduos: eles devem se espalhar ao acaso em torno de zero.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/estatistica.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Curva de calibração e Lambert-Beer"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

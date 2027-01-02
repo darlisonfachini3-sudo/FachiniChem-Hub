@@ -9,6 +9,11 @@ Ferramentas de química fundamental, físico-química, física, RMN e cálculo q
 | [Perfil-Molecular](Quimica%20fundamental/Perfil-Molecular) | Perfil Molecular |
 | [Solucoes](Quimica%20fundamental/Solucoes) | Soluções, pH e tampão |
 | [Reacoes-Quimicas](Quimica%20fundamental/Reacoes-Quimicas) | Reações Químicas |
+| [Precipitacao-Kps](Quimica%20fundamental/Precipitacao-Kps) | Precipitação e Kps |
+| [Curva-Calibracao](Quimica%20fundamental/Curva-Calibracao) | Curva de calibração e Lambert-Beer |
+| [Complexos-EDTA](Quimica%20fundamental/Complexos-EDTA) | Complexos e titulação com EDTA |
+| [Cromatografia](Quimica%20fundamental/Cromatografia) | Cromatografia |
+| [Propagacao-Incertezas](Quimica%20fundamental/Propagacao-Incertezas) | Propagação de incertezas |
 | **Fisico-quimica** | |
 | [Termoquimica-Reacoes](Fisico-quimica/Termoquimica-Reacoes) | Termoquímica de reações |
 | [Lei-Hess](Fisico-quimica/Lei-Hess) | Lei de Hess |

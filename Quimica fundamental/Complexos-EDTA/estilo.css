@@ -1,0 +1,92 @@
+/* As cores e a letra vêm de visual/tema.css. Esta parte é igual nas ferramentas de Análises clássicas. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--fundo); }
+body { margin: 0; background: none; line-height: 1.5; }
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0; }
+header p, .painel p { margin: 8px 0; color: var(--texto-suave); }
+h2 { margin: 0 0 12px; font-size: 1.2rem; }
+h3 { margin: 18px 0 8px; font-size: 1rem; }
+a { color: var(--texto); }
+.painel { min-width: 0; padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); overflow-wrap: break-word; }
+.dupla { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.aba { display: grid; gap: 16px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px 12px; margin: 12px 0; }
+label, .rotulo { display: grid; gap: 5px; align-content: start; color: var(--texto-suave); font-size: .92rem; }
+label.opcao { display: flex; align-items: center; gap: 9px; margin: 10px 0; color: var(--texto); font-size: 1rem; cursor: pointer; }
+fieldset { min-width: 0; margin: 16px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--borda); }
+legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; }
+legend + * { clear: both; }
+input, button, select, textarea { min-width: 0; max-width: 100%; padding: 10px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: var(--campo); color: var(--texto); font: inherit; font-size: 1rem; }
+label:not(.opcao) > input, label > select, label > textarea { width: 100%; }
+input[type=checkbox], input[type=radio] { flex: none; width: 18px; height: 18px; padding: 0; accent-color: var(--destaque); }
+input[type=range] { padding: 0; accent-color: var(--destaque); }
+[aria-invalid=true] { border-color: var(--erro); }
+.nota-campo { color: var(--erro); font-size: .86rem; font-weight: 600; }
+.nota-campo.leve { color: var(--texto-suave); font-weight: 400; }
+button { cursor: pointer; }
+button:hover:enabled { border-color: var(--destaque); background: var(--realce); }
+button.principal { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+button.principal:hover:enabled { background: #ffb899; }
+button.pequeno { padding: 7px 11px; font-size: .92rem; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.abas { display: flex; flex-wrap: wrap; gap: 8px; }
+.abas button { padding: 10px 16px; background: var(--painel); }
+.abas [aria-selected=true] { border-color: var(--destaque); background: var(--realce); color: var(--destaque); font-weight: 600; }
+.veredito { margin: 0 0 4px !important; color: var(--destaque) !important; font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.veredito.fora { color: var(--texto-suave) !important; }
+.alerta { padding: 10px 14px; border-left: 3px solid var(--erro); border-radius: 0 var(--canto-campo) var(--canto-campo) 0; background: var(--campo); color: var(--texto) !important; }
+.limite { font-size: .93rem; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px; margin: 16px 0; }
+.numeros dt { color: var(--texto-suave); font-size: .9rem; }
+.numeros dd { margin: 0; font-size: 1.08rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.numeros dd.dica { color: var(--texto-suave); font-size: .84rem; font-weight: 400; }
+.grafico { min-width: 0; margin-top: 14px; }
+.grafico > svg { display: block; max-width: 100%; height: auto; border-radius: var(--canto-campo); touch-action: pan-y; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; color: var(--texto-suave); font-size: .93rem; list-style: none; }
+.legenda li { display: flex; align-items: center; gap: 7px; }
+.rolagem { max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { min-width: 5.2em; padding: 9px 10px; border-bottom: 1px solid var(--borda); text-align: right; }
+th { color: var(--texto-suave); font-size: .9rem; font-weight: 500; }
+th:first-child, td:first-child { text-align: left; }
+tr.escolhida td { color: var(--destaque); font-weight: 600; }
+.passos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.passos > li { padding: 14px 0 10px; border-top: 1px solid var(--borda); counter-increment: passo; }
+.passos > li:first-child { border-top: 0; padding-top: 0; }
+.passos h3 { margin: 0 0 6px; }
+.passos h3::before { content: counter(passo) ". "; color: var(--destaque); }
+.conta { padding: 6px 2px; font-size: 1.14rem; }
+.conta math { width: max-content; text-align: left; }
+math { color: var(--texto); }
+details > summary { color: var(--texto); cursor: pointer; }
+details[open] > summary { margin-bottom: 8px; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--campo); font-size: .9em; }
+@media (max-width: 860px) {
+  header, main { padding: 14px; }
+  .dupla { grid-template-columns: minmax(0, 1fr); }
+  .painel { padding: 14px; }
+  .abas button { flex: 1 1 auto; padding: 9px 11px; font-size: .95rem; }
+}
+
+/* Fundo de grafeno (../../Hub/js/grafeno.js), bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+.grafeno { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .55; }
+.topo { text-shadow: 0 0 3px var(--fundo), 0 0 6px var(--fundo), 0 0 10px var(--fundo); }
+/* Liga e desliga as animações, como no Hub. Sem a pasta Hub, o botão fica sem texto e some. */
+.topo .liga-movimento { min-height: 44px; margin: 6px 0 0; padding: 0; border: 0; background: none; color: var(--texto-suave); font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; }
+.topo .liga-movimento:hover { background: none; color: var(--destaque); }
+.topo .liga-movimento:empty { display: none; }
+.sem-movimento .topo .liga-movimento { min-height: 40px; padding: 0 14px; border: 1px solid var(--destaque); background: var(--fundo); color: var(--destaque); font-weight: 500; text-decoration: none; text-shadow: none; }
+
+/* Só desta ferramenta. */
+.escala { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 7px 10px; align-items: center; margin: 14px 0 4px; }
+.escala b { font-weight: 500; text-align: right; }
+.escala b.serve { color: var(--destaque); font-weight: 600; }
+.trilho { position: relative; height: 16px; border-radius: 4px; background: var(--campo); }
+.trilho i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--destaque); }
+.trilho i.risco { background: repeating-linear-gradient(135deg, var(--destaque) 0 3px, transparent 3px 8px); opacity: .7; }
+.trilho u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--texto); }
+.regua { position: relative; height: 1.4em; color: var(--texto-suave); font-size: .86rem; }
+.regua span { position: absolute; transform: translateX(-50%); }

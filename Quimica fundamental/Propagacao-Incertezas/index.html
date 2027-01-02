@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propagação de incertezas · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#analises-classicas" title="Voltar para Análises clássicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Análises clássicas</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M40 126C110 126 120 26 160 26S210 126 280 126"/><path stroke="#FF9B71" d="M118 136V80M202 136V80M118 108H202"/></svg></div>
+<h1>Propagação de incertezas</h1>
+<p>Qual é o resultado com ±, e que medida pesa mais nele?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="dupla larga">
+<form class="painel" id="entrada" novalidate autocomplete="off">
+<h2>Fórmula</h2>
+<label>Exemplo pronto <select id="exemplo"></select></label>
+<label style="margin-top:12px">Fórmula do resultado, em texto ou LaTeX <input id="formula" spellcheck="false" autocapitalize="off"></label>
+<div class="vista conta rolagem" id="vista" aria-live="polite"></div>
+<p class="limite">Separe as letras que se multiplicam com espaço ou *: <code>m V</code>. Juntas, <code>mV</code> é uma medida só. Funções: ln, log (base 10), exp, sqrt, sen, cos, tan, abs.</p>
+<h2 style="margin-top:18px">Medidas</h2>
+<p class="limite">No valor, pode digitar várias leituras separadas por espaço: a média e o desvio entram sozinhos.</p>
+<div id="medidas"></div>
+<fieldset><legend><h3 style="margin:0">Vidraria classe A</h3></legend>
+<div class="campos">
+<label>Peça <select id="vidro"></select></label>
+<label>Usar em <select id="vidro-em"></select></label>
+</div>
+<div class="botoes" style="margin-top:0"><button type="button" class="pequeno" id="aplicar">Preencher a tolerância</button></div>
+</fieldset>
+<fieldset><legend><h3 style="margin:0">Intervalo</h3></legend>
+<label>Incerteza expandida <select id="nivel"><option value="k2">k = 2, o mais usado</option><option value="0.95">95% de confiança, com t de Student</option><option value="0.99">99% de confiança, com t de Student</option></select></label>
+</fieldset>
+<details style="margin-top:16px"><summary>Medidas correlacionadas</summary>
+<label>Uma linha por par: medida, medida e coeficiente de −1 a 1 <textarea id="correl" rows="3" spellcheck="false" placeholder="m_1 m_2 0,9"></textarea></label>
+<p class="limite">Use quando o mesmo erro afeta as duas, como duas pesagens na mesma balança descalibrada.</p>
+</details>
+</form>
+<div class="aba">
+<section class="painel" aria-labelledby="h-res"><h2 id="h-res">Resultado</h2><div id="resultado" role="status"></div></section>
+<section class="painel" id="q-peso"><h2>Quanto cada medida pesa</h2><div id="barras"></div><p class="limite" id="txt-peso"></p></section>
+<section class="painel"><h2>Conferência por sorteio (Monte Carlo)</h2><div id="res-mc"></div><div class="grafico"><svg id="g-mc" role="img" aria-label="Histograma dos resultados sorteados e a curva normal da propagação"></svg></div><div id="leg-mc"></div>
+<div class="botoes"><button type="button" class="pequeno" id="csv">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg">Baixar gráfico (SVG)</button></div></section>
+</div>
+</div>
+<div class="aba" id="resto">
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos"></ol></section>
+</div>
+
+<section class="painel"><details><summary><b>Como a conta é feita, fontes e limites</b></summary>
+<p>A conta segue o <a href="https://www.bipm.org/en/committees/jc/jcgm/publications" target="_blank" rel="noopener">GUM (JCGM 100:2008)</a>: cada incerteza padrão é multiplicada pela derivada da fórmula, e os produtos são somados em quadratura. As derivadas são calculadas de forma exata, não por diferenças.</p>
+<p>Uma tolerância ±a vira a/√3 quando qualquer valor da faixa é igualmente provável (retangular) e a/√6 quando os valores do centro são mais prováveis (triangular). Com leituras repetidas, entra s/√n com n − 1 graus de liberdade.</p>
+<p>Os graus de liberdade efetivos saem da fórmula de Welch e Satterthwaite, que supõe medidas independentes. O sorteio usa 100 mil repetições e a mesma semente, e por isso dá sempre o mesmo resultado. Ele segue a ideia do suplemento 1 do GUM (JCGM 101:2008), com uma simplificação: leituras repetidas são sorteadas de uma normal, e não de uma t.</p>
+<p>As tolerâncias da vidraria são da classe A, da farmacopeia dos EUA, <a href="https://www.drugfuture.com/Pharmacopoeia/USP35/data/v35300/usp35nf30s0_c31.html" target="_blank" rel="noopener">USP 35, capítulo 31</a>. A peça da sua bancada pode ter outra: confira o que está gravado nela. A temperatura e a leitura do menisco não estão incluídas.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/vidraria.js"></script>
+<script src="js/estatistica.js"></script>
+<script src="js/expressao.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Propagação de incertezas"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

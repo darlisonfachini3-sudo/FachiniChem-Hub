@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cromatografia · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#analises-classicas" title="Voltar para Análises clássicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Análises clássicas</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M25 128H300"/><path stroke="#F1F0EE" d="M30 126C74 126 78 24 92 24S110 126 140 126"/><path stroke="#FF9B71" d="M126 126C160 126 166 46 182 46S204 126 236 126"/><path stroke="#F1F0EE" d="M206 126C244 126 250 80 264 80S284 126 300 126"/></svg></div>
+<h1>Cromatografia</h1>
+<p>Os picos se separam? E o que mudar para separar melhor?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-cro" aria-controls="aba-cro" aria-selected="true">Do cromatograma</button>
+<button type="button" role="tab" id="t-res" aria-controls="aba-res" aria-selected="false" tabindex="-1">Melhorar a separação</button>
+<button type="button" role="tab" id="t-van" aria-controls="aba-van" aria-selected="false" tabindex="-1">van Deemter</button>
+<button type="button" role="tab" id="t-ind" aria-controls="aba-ind" aria-selected="false" tabindex="-1">Índice de retenção</button>
+</div>
+
+<div class="aba" id="aba-cro" role="tabpanel" aria-labelledby="t-cro">
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Medidas</h2>
+<div class="campos">
+<label><span>Tempo morto, t<sub>M</sub> (min)</span> <input id="tm" class="numero" value="1,2"></label>
+<label>Coluna (cm), opcional <input id="col" class="numero" value="15"></label>
+</div>
+<label>Largura medida <select id="onde"><option value="meia">à meia altura</option><option value="base">na base, entre as tangentes</option><option value="dez">a 10% da altura</option></select></label>
+<label style="margin-top:12px">Tempo de retenção e largura (min), um pico por linha <textarea id="picos" rows="6" spellcheck="false">4,31	0,095
+4,72	0,102
+6,05	0,128
+8,40	0,175</textarea></label>
+<p class="limite">A terceira coluna é opcional: a assimetria B/A, medida a 10% da altura. Sem ela, o pico conta como simétrico.</p>
+</form>
+<section class="painel" aria-labelledby="h-cro"><h2 id="h-cro">Separação</h2><div id="res-cro" role="status"></div></section>
+</div>
+<div class="aba" id="resto-cro">
+<section class="painel"><h2>Cromatograma refeito com estas medidas</h2><div class="grafico"><svg id="g-cro" role="img" aria-label="Cromatograma simulado"></svg></div><p class="limite">Todos os picos têm a mesma área aqui. A altura real depende da quantidade e do detector.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-cro">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-cro">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Picos</h2><div id="tab-picos"></div><h2 style="margin-top:22px" id="h-pares">Pares vizinhos</h2><div id="tab-pares"></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-cro"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-res" role="tabpanel" aria-labelledby="t-res" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Par de picos</h2>
+<div class="campos">
+<label>Pratos teóricos, N <input id="r-n" class="numero" value="8000"></label>
+<label>Seletividade, α <input id="r-a" class="numero" value="1,08"></label>
+<label>Retenção do 2º pico, k <input id="r-k" class="numero" value="2,5"></label>
+<label>Tempo morto (min) <input id="r-tm" class="numero" value="1"></label>
+<label>Resolução desejada <input id="r-alvo" class="numero" value="1,5"></label>
+</div>
+<label>Gráfico da resolução contra <select id="r-que"><option value="k">a retenção, k</option><option value="alfa">a seletividade, α</option><option value="N">os pratos, N</option></select></label>
+</form>
+<section class="painel" aria-labelledby="h-res"><h2 id="h-res">Resolução</h2><div id="res-res" role="status"></div></section>
+</div>
+<div class="aba" id="resto-res">
+<section class="painel"><h2>Como os dois picos ficam</h2><div class="grafico"><svg id="g-par" role="img" aria-label="Os dois picos simulados"></svg></div></section>
+<section class="painel"><h2>O que mudar</h2><div class="grafico"><svg id="g-res" role="img" aria-label="Resolução contra o parâmetro escolhido"></svg></div><div id="tab-mudar"></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-res"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-van" role="tabpanel" aria-labelledby="t-van" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>H = A + B/u + C u</h2>
+<label>Partir de <select id="v-modo"><option value="termos">A, B e C conhecidos</option><option value="dados">medidas de u e H</option></select></label>
+<div class="campos" id="v-termos">
+<label>A (µm) <input id="v-A" class="numero" value="4"></label>
+<label>B (µm mm/s) <input id="v-B" class="numero" value="6"></label>
+<label>C (µm s/mm) <input id="v-C" class="numero" value="2"></label>
+</div>
+<label id="v-dados" hidden style="margin-top:12px">u (mm/s) e H (µm), uma medida por linha <textarea id="v-pontos" rows="7" spellcheck="false">0,5	17,1
+0,8	13,0
+1,2	11,5
+1,8	10,8
+2,5	11,5
+3,5	12,6
+5,0	15,3</textarea></label>
+<div class="campos">
+<label>Velocidade usada, u (mm/s) <input id="v-u" class="numero" value="3"></label>
+<label>Coluna (cm) <input id="v-L" class="numero" value="15"></label>
+</div>
+</form>
+<section class="painel" aria-labelledby="h-van"><h2 id="h-van">Velocidade ótima</h2><div id="res-van" role="status"></div></section>
+</div>
+<div class="aba" id="resto-van">
+<section class="painel"><h2>Curva de van Deemter</h2><div class="grafico"><svg id="g-van" role="img" aria-label="Altura do prato contra a velocidade"></svg></div><div id="leg-van"></div>
+<div class="botoes"><button type="button" class="pequeno" id="csv-van">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-van">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-van"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-ind" role="tabpanel" aria-labelledby="t-ind" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Alcanos e amostra</h2>
+<label>Forno <select id="i-modo"><option value="iso">isotérmico (Kováts)</option><option value="rampa">com rampa de temperatura (van den Dool e Kratz)</option></select></label>
+<label id="c-itm" style="margin-top:12px"><span>Tempo morto, t<sub>M</sub> (min)</span> <input id="i-tm" class="numero" value="1,05"></label>
+<label style="margin-top:12px"><span>Carbonos do alcano e t<sub>R</sub> (min), um por linha</span> <textarea id="i-alc" rows="6" spellcheck="false">8	3,02
+9	4,61
+10	7,49
+11	12,68</textarea></label>
+<label style="margin-top:12px"><span>t<sub>R</sub> dos compostos (min)</span> <input id="i-x" value="3,85 5,70 9,30" spellcheck="false"></label>
+</form>
+<section class="painel" aria-labelledby="h-ind"><h2 id="h-ind">Índices</h2><div id="res-ind" role="status"></div></section>
+</div>
+<div class="aba" id="resto-ind">
+<section class="painel"><h2>Escala dos alcanos</h2><div class="grafico"><svg id="g-ind" role="img" aria-label="Índice de retenção contra o tempo"></svg></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-ind"></ol></section>
+</div>
+</div>
+
+<section class="painel"><details><summary><b>Como a conta é feita, fontes e limites</b></summary>
+<p>As equações são as de <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/12%3A_Chromatographic_and_Electrophoretic_Methods/12.02%3A_General_Theory_of_Column_Chromatography" target="_blank" rel="noopener">Harvey, Analytical Chemistry 2.1, seção 12.2</a>. Os valores que já vêm nos campos são inventados, só para mostrar o uso.</p>
+<p>Com a largura a 10% da altura e a assimetria, os pratos saem pela equação de Foley e Dorsey (<a href="https://doi.org/10.1021/ac00255a033" target="_blank" rel="noopener">Anal. Chem. 1983, 55, 730</a>). Com as outras larguras, a conta supõe pico gaussiano, e uma cauda faz o número de pratos parecer maior do que é.</p>
+<p>A resolução usa a equação de Purnell com N e k do segundo pico e supõe os dois picos com a mesma largura. Para gradiente em HPLC ou rampa em CG, k muda durante a corrida, e essas contas servem só de guia.</p>
+<p>Índice com rampa: van den Dool e Kratz (<a href="https://doi.org/10.1016/S0021-9673(01)80947-X" target="_blank" rel="noopener">J. Chromatogr. A 1963, 11, 463</a>).</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Cromatografia"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

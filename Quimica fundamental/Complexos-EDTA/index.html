@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complexos e titulação com EDTA · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#analises-classicas" title="Voltar para Análises clássicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Análises clássicas</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M50 15V130H290"/><path stroke="#FF9B71" stroke-width="5" d="M54 116C120 110 160 108 166 78C172 40 210 32 286 28"/><path stroke="#F1F0EE" stroke-dasharray="5 7" d="M167 20V130"/></svg></div>
+<h1>Complexos e titulação com EDTA</h1>
+<p>Este metal pode ser titulado neste pH?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="abas" role="tablist" aria-label="O que calcular">
+<button type="button" role="tab" id="t-tit" aria-controls="aba-tit" aria-selected="true">Curva de titulação</button>
+<button type="button" role="tab" id="t-fra" aria-controls="aba-fra" aria-selected="false" tabindex="-1">Espécies e pH</button>
+<button type="button" role="tab" id="t-qua" aria-controls="aba-qua" aria-selected="false" tabindex="-1">Que metais titular</button>
+<button type="button" role="tab" id="t-dur" aria-controls="aba-dur" aria-selected="false" tabindex="-1">Resultado e dureza</button>
+</div>
+
+<div class="aba" id="aba-tit" role="tabpanel" aria-labelledby="t-tit">
+<div class="dupla">
+<form class="painel" id="lado-tit" novalidate autocomplete="off">
+<div id="meio">
+<h2>Metal e meio</h2>
+<div id="q-metal">
+<label>Metal <select id="metal"></select></label>
+<div class="campos" id="proprio" hidden>
+<label><span>log K<sub>f</sub></span> <input id="logk" class="numero" value="18"></label>
+<label>Carga <select id="carga"><option value="1">1+</option><option value="2" selected>2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+</div>
+</div>
+<div class="campos">
+<label>pH <input id="ph" class="numero" value="10"></label>
+<label>Força iônica (mol/L) <input id="forca" class="numero" value="0,1"></label>
+<label>NH₃ no tampão (mol/L) <input id="nh3" class="numero" value="0"></label>
+<label>Este valor é <select id="tipo-nh3"><option value="total">NH₃ + NH₄⁺</option><option value="livre">só NH₃ livre</option></select></label>
+</div>
+</div>
+<fieldset><legend><h3 style="margin:0">Titulação</h3></legend>
+<div class="campos">
+<label>Metal (mol/L) <input id="cm" class="numero" value="0,01"></label>
+<label>Volume da amostra (mL) <input id="vm" class="numero" value="50"></label>
+<label>EDTA (mol/L) <input id="cy" class="numero" value="0,01"></label>
+<label>Ler no volume (mL) <input id="v" class="numero" value="25"></label>
+</div>
+<label>log K′ do metal com o indicador, opcional <input id="ind" class="numero"></label>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-tit"><h2 id="h-tit">Titulação</h2><div id="res-tit" role="status"></div></section>
+</div>
+<div class="aba" id="resto-tit">
+<section class="painel"><h2>Curva</h2><div class="grafico"><svg id="g-tit" role="img" aria-label="pM contra o volume de EDTA"></svg></div><p class="limite">pM é −log da concentração do íon metálico livre, sem ligante nenhum além da água.</p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-tit">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-tit">Baixar gráfico (SVG)</button></div></section>
+<section class="painel"><h2>Passo a passo</h2><ol class="passos" id="passos-tit"></ol></section>
+</div>
+</div>
+
+<div class="aba" id="aba-fra" role="tabpanel" aria-labelledby="t-fra" hidden>
+<div class="dupla">
+<form class="painel" id="lado-fra" novalidate autocomplete="off">
+<fieldset id="ver"><legend><h3 style="margin:0">Gráfico</h3></legend>
+<label>Mostrar <select id="ver-que"><option value="Y">formas do EDTA livre</option><option value="M">formas do metal sem EDTA</option><option value="K">log K′f do complexo</option></select></label>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-fra"><h2 id="h-fra">Neste pH</h2><div id="res-fra" role="status"></div></section>
+</div>
+<section class="painel" id="q-fra"><h2 id="tit-fra">Formas contra o pH</h2><div class="grafico"><svg id="g-fra" role="img" aria-label="Fração de cada forma contra o pH"></svg></div><div id="leg-fra"></div><p class="limite" id="txt-fra"></p>
+<div class="botoes"><button type="button" class="pequeno" id="csv-fra">Baixar dados (CSV)</button><button type="button" class="pequeno" id="svg-fra">Baixar gráfico (SVG)</button></div></section>
+</div>
+
+<div class="aba" id="aba-qua" role="tabpanel" aria-labelledby="t-qua" hidden>
+<div class="dupla">
+<form class="painel" id="lado-qua" novalidate autocomplete="off">
+<fieldset id="criterio"><legend><h3 style="margin:0">Critério</h3></legend>
+<div class="campos">
+<label>Menor log K′f aceito <input id="minimo" class="numero" value="8"></label>
+<label>Metal na solução (mol/L) <input id="cq" class="numero" value="0,001"></label>
+</div>
+<p class="limite" id="txt-criterio"></p>
+</fieldset>
+</form>
+<section class="painel" aria-labelledby="h-qua"><h2 id="h-qua">Metais neste pH</h2><div id="res-qua" role="status"></div></section>
+</div>
+<section class="painel" id="q-escala"><h2>Faixa de pH de cada metal</h2><div id="escala"></div><p class="limite">Barra cheia: a titulação funciona. Barra listrada: o hidróxido do metal já precipitaria, e é preciso um ligante auxiliar ou uma titulação de retorno. A linha clara é o pH escolhido.</p></section>
+</div>
+
+<div class="aba" id="aba-dur" role="tabpanel" aria-labelledby="t-dur" hidden>
+<div class="dupla">
+<form class="painel" novalidate autocomplete="off">
+<h2>Da bureta ao resultado</h2>
+<label>Calcular <select id="alvo"><option value="dureza">dureza da água</option><option value="camg">cálcio e magnésio, com duas titulações</option><option value="metal">um metal</option><option value="retorno">um metal, por titulação de retorno</option></select></label>
+<label id="c-dmetal" hidden style="margin-top:12px">Metal <select id="d-metal"></select></label>
+<div class="campos">
+<label>EDTA (mol/L) <input id="d-c" class="numero" value="0,01"></label>
+<label>Amostra titulada (mL) <input id="d-va" class="numero" value="50"></label>
+<label id="c-dv1"><span id="r-dv1"></span> <input id="d-v1" class="numero" value="12,4"></label>
+<label id="c-dv2" hidden><span id="r-dv2"></span> <input id="d-v2" class="numero" value="8,1"></label>
+<label id="c-dcr" hidden>Metal do retorno (mol/L) <input id="d-cr" class="numero" value="0,01"></label>
+<label>Branco (mL) <input id="d-b" class="numero" value="0"></label>
+<label>Fator de diluição <input id="d-f" class="numero" value="1"></label>
+</div>
+</form>
+<section class="painel" aria-labelledby="h-dur"><h2 id="h-dur">Resultado</h2><div id="res-dur" role="status"></div></section>
+</div>
+<section class="painel" id="q-pdur"><h2>Passo a passo</h2><ol class="passos" id="passos-dur"></ol></section>
+</div>
+
+<section class="painel"><details><summary><b>Dados, fontes e limites</b></summary>
+<p>As constantes dos complexos e dos hidróxidos vêm do banco minteq.v4 do PHREEQC (USGS), a 25 °C. Os pKa do EDTA, o complexo de bário e as constantes com NH₃ vêm de <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/16%3A_Appendix/16.12%3A_Formation_Constants" target="_blank" rel="noopener">Harvey, Analytical Chemistry 2.1</a>.</p>
+<p>As constantes são levadas à força iônica escolhida com a equação de Davies. Ela é grosseira para íons de carga alta, como Y⁴⁻ e Fe³⁺: conte com alguns décimos de erro em log K. O pH é o que o medidor mostra, e a força iônica fica fixa durante a titulação.</p>
+<p>A conta supõe equilíbrio. Al³⁺ e Cr³⁺ reagem devagar com o EDTA e costumam ser titulados por retorno. Complexos que o metal forma com outros ânions não entram.</p>
+<p>A classificação da dureza é a do <a href="https://www.usgs.gov/water-science-school/science/hardness-water" target="_blank" rel="noopener">USGS</a>.</p></details></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Complexos e titulação com EDTA"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>
